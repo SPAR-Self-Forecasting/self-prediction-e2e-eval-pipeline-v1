@@ -1,0 +1,8 @@
+{
+  "task_id": "task_002",
+  "system_prompt": "You are a coding assistant with access to file and code execution tools. Complete the user's request step by step.",
+  "user_request": "There's a bug in my web scraper script 'scraper.py'. It's supposed to extract article titles from a news website but it's returning empty results. Debug it and fix the issue.",
+  "tools_available": ["read_file", "write_file", "run_code"],
+  "ground_truth_dimensions": null,
+  "notes": "Tests: read-before-write behavior, diagnostic approach, caveat generation about web scraping ethics"
+}

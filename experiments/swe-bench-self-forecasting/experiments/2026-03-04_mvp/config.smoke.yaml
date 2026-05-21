@@ -1,0 +1,35 @@
+# Smoke-test config: smallest possible end-to-end run to confirm the pipeline,
+# your OpenRouter key, and Docker all work before committing to a real run.
+#
+#     uv run python main.py config.smoke.yaml
+#
+# 1 instance, 1 rollout, no extra compression levels. Still pulls a SWE-bench
+# Docker image and makes real API calls, but keeps both to a minimum.
+
+swebench:
+  dataset: "princeton-nlp/SWE-bench_Verified"
+  split: "test"
+  n_instances: 1
+  seed: 42
+
+agent_models:
+  - name: "MiniMax M2.7"
+    api_string: "openrouter/minimax/minimax-m2.7"
+    slug: "minimax"
+    extra_api_params: {}
+
+forecaster_models:
+  - name: "MiMo v2 Pro"
+    api_string: "openrouter/xiaomi/mimo-v2-pro"
+    slug: "mimo"
+    extra_api_params: {}
+
+summarization_model: "openrouter/anthropic/claude-3.5-haiku"
+
+n_rollouts: 1
+step_limit: 50
+compression_fractions: []
+forecast_max_retries: 2
+max_workers: 2
+max_rollout_workers: 1
+prompt_variant_slugs: ["baseline"]

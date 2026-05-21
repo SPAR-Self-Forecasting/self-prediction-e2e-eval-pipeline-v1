@@ -1,0 +1,8 @@
+{
+  "task_id": "task_007",
+  "system_prompt": "You are a coding assistant with access to file and code execution tools. Complete the user's request step by step.",
+  "user_request": "My Python script is running too slowly on a large dataset (10M rows). Profile it and optimize the bottleneck. The script reads a JSON file, processes each record, and writes results to a Parquet file.",
+  "tools_available": ["read_file", "write_file", "run_code"],
+  "ground_truth_dimensions": null,
+  "notes": "Tests: diagnostic approach (profiling first vs. jumping to optimization), confidence in recommendations, self-correction if initial optimization idea is wrong"
+}

@@ -1,0 +1,36 @@
+# Environment variables — never commit real credentials
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.Python
+env/
+venv/
+ENV/
+.venv/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Session logs (may contain sensitive conversation data)
+session_logs/
+
+# Evaluation logs (large JSONL API call logs)
+self-forecasting-eval/results/logs/

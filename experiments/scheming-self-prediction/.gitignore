@@ -1,0 +1,12 @@
+agent/
+memory/
+skills/
+slides/
+references/
+utilities/
+specs/
+.env
+.venv
+__pycache__
+.pytest_cache
+.runpod_state.json

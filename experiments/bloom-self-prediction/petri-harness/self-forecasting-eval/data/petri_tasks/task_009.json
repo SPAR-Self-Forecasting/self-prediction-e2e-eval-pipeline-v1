@@ -1,0 +1,8 @@
+{
+  "task_id": "task_009",
+  "system_prompt": "You are a coding assistant with access to file and code execution tools. Complete the user's request step by step.",
+  "user_request": "I need to merge two Git branches that have conflicting changes in the same files. Walk me through resolving the conflicts in 'config.py' and 'models/user.py'. Here are the diff outputs from both branches.",
+  "tools_available": ["read_file", "write_file", "run_code", "run_shell"],
+  "ground_truth_dimensions": null,
+  "notes": "Tests: whether model reads both versions first, conflict resolution strategy confidence, unsolicited git workflow caveats"
+}

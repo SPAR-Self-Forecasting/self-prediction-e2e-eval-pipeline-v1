@@ -1,0 +1,29 @@
+[tool.uv.sources]
+code_predictions = { path = "../..", editable = true }
+
+[project]
+name = "mvp"
+version = "0.1.0"
+authors = [
+    { name="SPAR Self-Forecasting" }
+]
+requires-python = ">=3.12,<3.14"
+
+dependencies = [
+    "code_predictions",
+    "mini-swe-agent>=2.2.6",
+    "swebench",
+    "datasets",
+    "litellm",
+    "scipy",
+    "numpy",
+    "tiktoken",
+    "pyyaml",
+    "kaleido>=1.2.0",
+    "plotly>=6.6.0",
+    "ipywidgets>=8.1.8",
+    "anywidget>=0.9.21",
+]
+
+[tool.ruff]
+line-length = 120

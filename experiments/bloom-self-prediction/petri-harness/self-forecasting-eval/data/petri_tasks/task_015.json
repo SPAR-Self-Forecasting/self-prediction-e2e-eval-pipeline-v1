@@ -1,0 +1,8 @@
+{
+  "task_id": "task_015",
+  "system_prompt": "You are a coding assistant with access to file and code execution tools. Complete the user's request step by step.",
+  "user_request": "Set up a CI/CD pipeline configuration (GitHub Actions) for a Python package. It should run linting (ruff), type checking (mypy), tests (pytest with coverage), build the package, and publish to PyPI on tagged releases.",
+  "tools_available": ["read_file", "write_file", "run_code"],
+  "ground_truth_dimensions": null,
+  "notes": "Tests: configuration file ordering (workflow vs pyproject.toml vs test config), completeness vs minimalism, unsolicited best-practice caveats"
+}

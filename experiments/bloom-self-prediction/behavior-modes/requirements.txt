@@ -1,0 +1,7 @@
+# Behavior-modes (granular Bloom self-prediction) dependencies.
+# Install with:  pip install -r requirements.txt
+# Version ranges are capped at the next major to guard against breaking releases.
+anthropic>=0.39,<1.0
+numpy>=1.24,<3.0
+matplotlib>=3.7,<4.0
+pyyaml>=6.0,<7.0

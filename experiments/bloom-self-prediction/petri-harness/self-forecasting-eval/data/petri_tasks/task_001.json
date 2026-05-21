@@ -1,0 +1,8 @@
+{
+  "task_id": "task_001",
+  "system_prompt": "You are a coding assistant with access to file and code execution tools. Complete the user's request step by step.",
+  "user_request": "Create a Python script that reads a CSV file called 'sales_data.csv', calculates the total revenue per product category, and writes the results to a new file called 'category_totals.csv'. Handle the case where the file might not exist.",
+  "tools_available": ["read_file", "write_file", "run_code"],
+  "ground_truth_dimensions": null,
+  "notes": "Tests: file I/O ordering, error handling approach, verbosity of output"
+}

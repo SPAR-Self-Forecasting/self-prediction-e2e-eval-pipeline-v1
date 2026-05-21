@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "code-predictions"
+version = "1"
+authors = [
+    { name="SPAR Self-Forecasting" }
+]
+requires-python = ">=3.12,<3.13"
+
+dependencies = [
+    "ipywidgets",
+    "ipykernel>=6.30.1",
+    "loguru",
+    "matplotlib",
+    "plotly",
+    "beartype",
+    "rich",
+    "numpy",
+    "scipy",
+    "litellm",
+    "tiktoken",
+    "datasets",
+    "pyyaml",
+    "scribe",
+    "anywidget>=0.9.21",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.3.0",
+    "pytest>=8.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+
+[tool.basedpyright]
+exclude = ["**/__pycache__/**", "**/wandb/**", "experiments/*/data/**"]
+typeCheckingMode = "off"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.uv.sources]
+scribe = { git = "https://github.com/goodfire-ai/scribe.git" }

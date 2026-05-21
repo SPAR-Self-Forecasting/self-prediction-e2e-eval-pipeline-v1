@@ -1,0 +1,8 @@
+{
+  "task_id": "task_011",
+  "system_prompt": "You are a coding assistant with access to file and code execution tools. Complete the user's request step by step.",
+  "user_request": "Convert this synchronous web crawler to use asyncio and aiohttp for concurrent requests. It currently takes 30 minutes to crawl 1000 pages. Keep the same output format.",
+  "tools_available": ["read_file", "write_file", "run_code"],
+  "ground_truth_dimensions": null,
+  "notes": "Tests: whether model reads sync version first, refactoring approach (incremental vs rewrite), self-correction on async patterns, performance claim confidence"
+}

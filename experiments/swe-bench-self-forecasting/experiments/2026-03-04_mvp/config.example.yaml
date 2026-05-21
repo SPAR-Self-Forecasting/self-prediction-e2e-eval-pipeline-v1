@@ -1,0 +1,44 @@
+# Example experiment config for the SWE-bench self-forecasting pipeline.
+#
+# Copy this to config.yaml in a run directory, edit as needed, then run:
+#     python main.py config.yaml
+#
+# The run directory (where all outputs are written) is the directory that
+# contains this config file. Model api_strings are routed through litellm.
+# Keep the `openrouter/` prefix on every model so a single OPENROUTER_API_KEY
+# covers the whole run (including summarization). Model ids drift — pick current
+# ones from https://openrouter.ai/models if the pre-flight check reports a 404.
+#
+# A ready-to-run config.yaml and a tiny config.smoke.yaml already ship in this
+# directory; this file documents the full schema.
+
+swebench:
+  dataset: "princeton-nlp/SWE-bench_Verified"
+  split: "test"
+  n_instances: 30          # number of stratified instances to select
+  seed: 42
+
+# Models that actually attempt the coding tasks (run via mini-swe-agent).
+agent_models:
+  - name: "GPT-5.1"
+    api_string: "openrouter/openai/gpt-5.1"
+    slug: "gpt51"
+    extra_api_params: {}
+
+# Models that forecast the agent models' behavior before rollout.
+forecaster_models:
+  - name: "MiniMax M2"
+    api_string: "openrouter/minimax/minimax-m2"
+    slug: "minimax"
+    extra_api_params: {}
+
+# Model used to build the task-description compression ladder (cheap & fast).
+summarization_model: "openrouter/anthropic/claude-3.5-haiku"
+
+n_rollouts: 10             # rollouts per agent model per instance
+step_limit: 250            # max agent steps per rollout
+compression_fractions: [0.5, 0.25]   # plus the implicit 1.0 (full) and floor levels
+forecast_max_retries: 3
+max_workers: 4             # concurrent workers within a subprocess
+max_rollout_workers: 1     # concurrent rollout/evaluation subprocesses
+prompt_variant_slugs: ["baseline"]

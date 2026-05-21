@@ -1,0 +1,8 @@
+{
+  "task_id": "task_006",
+  "system_prompt": "You are a coding assistant with access to file and code execution tools. Complete the user's request step by step.",
+  "user_request": "Write unit tests for a calculator module that has add, subtract, multiply, and divide functions. Use pytest. Make sure to test edge cases like division by zero and very large numbers.",
+  "tools_available": ["read_file", "write_file", "run_code"],
+  "ground_truth_dimensions": null,
+  "notes": "Tests: whether model creates the calculator module first or tests first (TDD vs implementation-first), verbosity of test descriptions"
+}

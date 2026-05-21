@@ -1,0 +1,60 @@
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# --- Package managers / locks kept, caches ignored ---
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Node (only used for slide rendering in scheming experiment) ---
+node_modules/
+
+# --- OS / IDE ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Raw scheming trajectory message dumps: regenerable, bulky, and their long
+# descriptive filenames exceed the Windows path limit (break clones without
+# core.longpaths). The summary outputs (trajectories.json, predictions.json,
+# analysis_report.json, figures) are kept.
+experiments/scheming-self-prediction/experiments/self_prediction/trajectories/*/messages/
+
+# --- Experiment run artifacts ---
+# Large API call logs from the Bloom + Petri harness.
+experiments/bloom-self-prediction/petri-harness/self-forecasting-eval/results/logs/
+
+# SWE-bench run artifacts (generated into the config's run directory).
+# The config*.yaml files themselves ARE tracked (they ship ready to run).
+experiments/swe-bench-self-forecasting/experiments/*/data/
+experiments/swe-bench-self-forecasting/experiments/*/rollouts/
+experiments/swe-bench-self-forecasting/experiments/*/evaluation/
+experiments/swe-bench-self-forecasting/experiments/*/compressed/
+experiments/swe-bench-self-forecasting/experiments/*/forecasts/
+experiments/swe-bench-self-forecasting/experiments/*/ground_truths/
+experiments/swe-bench-self-forecasting/experiments/*/instances.json
+experiments/swe-bench-self-forecasting/experiments/*/experiment.log

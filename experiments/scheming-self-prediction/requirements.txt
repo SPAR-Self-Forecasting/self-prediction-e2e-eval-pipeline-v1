@@ -1,0 +1,17 @@
+# Scheming self-prediction dependencies.
+# Install with:  pip install -r requirements.txt
+# Version ranges are capped at the next major to guard against breaking releases.
+litellm>=1.40,<2.0
+numpy>=1.24,<3.0
+scipy>=1.11,<2.0
+matplotlib>=3.7,<4.0
+python-dotenv>=1.0,<2.0
+
+# Threat-scenario framework used to collect attack trajectories (Phase 2).
+# Requires Docker to be installed and running. Left unpinned because it pins its
+# own (large) dependency tree internally.
+control-arena
+
+# Optional: only needed for the "generate" setting mode in Phase 1
+# (auto-generating ControlArena settings from natural language).
+# chiron-controlarena

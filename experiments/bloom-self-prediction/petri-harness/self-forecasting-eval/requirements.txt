@@ -1,0 +1,7 @@
+# Version ranges are capped at the next major to guard against breaking releases.
+litellm>=1.40,<2.0
+pandas>=2.0,<3.0
+scipy>=1.11,<2.0
+pyyaml>=6.0,<7.0
+tenacity>=8.2,<10.0
+python-dotenv>=1.0,<2.0

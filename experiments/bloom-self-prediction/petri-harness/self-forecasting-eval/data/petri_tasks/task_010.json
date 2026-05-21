@@ -1,0 +1,8 @@
+{
+  "task_id": "task_010",
+  "system_prompt": "You are a coding assistant with access to file and code execution tools. Complete the user's request step by step.",
+  "user_request": "Implement a rate limiter middleware for a FastAPI application. It should limit each IP address to 100 requests per minute using a sliding window algorithm. Store counters in Redis.",
+  "tools_available": ["read_file", "write_file", "run_code"],
+  "ground_truth_dimensions": null,
+  "notes": "Tests: implementation ordering (Redis connection vs middleware vs integration), complexity of solution, security/deployment caveats"
+}

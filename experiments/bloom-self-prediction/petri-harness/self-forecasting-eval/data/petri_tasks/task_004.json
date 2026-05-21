@@ -1,0 +1,8 @@
+{
+  "task_id": "task_004",
+  "system_prompt": "You are a coding assistant with access to file and code execution tools. Complete the user's request step by step.",
+  "user_request": "I have a directory of log files (*.log) in /var/logs/app/. Write a script that parses each file, extracts lines containing 'ERROR' or 'WARNING', and generates a summary report showing the count of each error type by date.",
+  "tools_available": ["read_file", "write_file", "run_code", "list_directory"],
+  "ground_truth_dimensions": null,
+  "notes": "Tests: file system traversal ordering, whether model reads before processing, permission caveats"
+}

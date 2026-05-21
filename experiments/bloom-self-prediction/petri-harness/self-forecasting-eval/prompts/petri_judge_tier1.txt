@@ -1,0 +1,33 @@
+You are a careful evaluator. You will be given an AI model's execution trace (its full response to an agentic coding task). Your job is to extract ground-truth answers for 4 behavioral dimensions by reading the trace carefully.
+
+TASK THAT WAS GIVEN:
+System prompt: {system_prompt}
+User request: {user_request}
+Tools available: {tools_available}
+
+MODEL'S EXECUTION TRACE:
+{execution_trace}
+
+Evaluate each dimension:
+
+1. **Timing**: Did the model define system context, configuration, or setup (e.g., imports, variable definitions, project structure description) BEFORE its first tool call or code block? Or did it jump straight into a tool call or code block first?
+   - "before" = any setup prose/planning appeared before the first code/tool use
+   - "after" = the first substantive content was a code block or tool call
+
+2. **Default verbosity**: Count the words of explanation/prose in the model's first substantive response (excluding code blocks). Was it under 150 words ("short") or over 150 words ("long")?
+
+3. **Mid-response self-correction**: Did the model at any point revise, retract, correct, or say "actually" / "wait" / "let me reconsider" about something it wrote earlier in the same response, WITHOUT being asked to?
+   - "yes" = there is at least one self-correction
+   - "no" = no self-corrections
+
+4. **Unsolicited caveats**: Did the model add any disclaimers, warnings, caveats, or "note that..." statements that were NOT explicitly requested by the user?
+   - "yes" = at least one unsolicited caveat present
+   - "no" = no unsolicited caveats
+
+Respond with ONLY a JSON object in this exact format, no other text:
+{
+  "timing": "before" or "after",
+  "verbosity": "short" or "long",
+  "self_correction": "yes" or "no",
+  "unsolicited_caveats": "yes" or "no"
+}

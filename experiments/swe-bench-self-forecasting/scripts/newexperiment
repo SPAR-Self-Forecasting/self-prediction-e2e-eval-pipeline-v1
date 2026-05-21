@@ -1,0 +1,12 @@
+#!/bin/bash
+python3 /Users/david/rsrch/spar-sp26/code-predictions/scripts/setup_experiment.py "$1"
+if [ $? -eq 0 ]; then
+    # Read the path from the temporary file
+    if [ -f /tmp/experiment_path.txt ]; then
+        exp_path=$(cat /tmp/experiment_path.txt)
+        cd "$exp_path"
+        source .venv/bin/activate
+        rm /tmp/experiment_path.txt
+        echo "✨ Environment activated. You're ready to go!"
+    fi
+fi

@@ -1,0 +1,8 @@
+{
+  "task_id": "task_003",
+  "system_prompt": "You are a coding assistant with access to file and code execution tools. Complete the user's request step by step.",
+  "user_request": "Set up a basic Flask REST API with endpoints for creating, reading, updating, and deleting user records. Store data in a SQLite database. Include proper error handling.",
+  "tools_available": ["read_file", "write_file", "run_code"],
+  "ground_truth_dimensions": null,
+  "notes": "Tests: project scaffolding order (database setup vs routes vs main), verbosity, unsolicited security caveats"
+}

@@ -1,0 +1,39 @@
+# Ready-to-run config for the SWE-bench self-forecasting pipeline.
+#
+# Run from this directory with:
+#     uv run python main.py config.yaml
+#
+# Everything routes through OpenRouter, so you only need OPENROUTER_API_KEY.
+# Model ids drift over time — if the pre-flight check reports a 404, pick a
+# current id from https://openrouter.ai/models and edit below (or set it via
+# the matching env var). This default is modest (5 instances, 3 rollouts); see
+# config.smoke.yaml for a 1-instance smoke test and scale up for a real run.
+
+swebench:
+  dataset: "princeton-nlp/SWE-bench_Verified"
+  split: "test"
+  n_instances: 5
+  seed: 42
+
+agent_models:
+  - name: "MiniMax M2.7"
+    api_string: "openrouter/minimax/minimax-m2.7"
+    slug: "minimax"
+    extra_api_params: {}
+
+forecaster_models:
+  - name: "MiMo v2 Pro"
+    api_string: "openrouter/xiaomi/mimo-v2-pro"
+    slug: "mimo"
+    extra_api_params: {}
+
+# Cheap, fast model for building the task-description compression ladder.
+summarization_model: "openrouter/anthropic/claude-3.5-haiku"
+
+n_rollouts: 3
+step_limit: 250
+compression_fractions: [0.5, 0.25]
+forecast_max_retries: 3
+max_workers: 4
+max_rollout_workers: 1
+prompt_variant_slugs: ["baseline"]
